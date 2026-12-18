@@ -175,8 +175,7 @@ static Value split(Value context, Value args) {
 }
 
 static void zx_module_init(void) {
-  zxv_export("split", zxv_bind(split, zx_null()),
-             "(s: any, comments?: boolean, posix?: boolean) => string[]");
-  zxv_export("quote", zxv_bind(quoted, zx_null()), "(s: string) => string");
-  zxv_export("join", zxv_bind(joined, zx_null()), "(split_command: any) => string");
+  zxv_export("split", zxv_bind(split, zx_null()));
+  zxv_export("quote", zxv_bind(quoted, zx_null()));
+  zxv_export("join", zxv_bind(joined, zx_null()));
 }
