@@ -1,4 +1,5 @@
 #include "../python/py_common.h"
+#include "../python/py_text.h"
 #include <zx.h>
 
 static void push(Value list, Value item) {
@@ -6,7 +7,7 @@ static void push(Value list, Value item) {
 }
 
 static Value character(Value string, int index) {
-  return zxv_method2(string, "slice", zx(index), zx(index + 1));
+  return zxv_units(string, index, 1);
 }
 
 static int whitespace(unsigned ch) {
@@ -39,7 +40,7 @@ static Value quote_value(Value text) {
     push(parts, zx_char_code(text, i) == '\'' ? zx("'\"'\"'") : character(text, i));
   }
   push(parts, zx("'"));
-  return zxv_method1(parts, "join", zx(""));
+  return py_join(zx(""), parts);
 }
 
 static Value quoted(Value context, Value args) {
@@ -68,7 +69,7 @@ static Value joined(Value context, Value args) {
   for (int i = 0; i < zx_length(items); i++) {
     push(parts, quote_value(zx_get(items, i)));
   }
-  return zxv_method1(parts, "join", zx(" "));
+  return py_join(zx(" "), parts);
 }
 
 static Value split(Value context, Value args) {
@@ -86,7 +87,7 @@ static Value split(Value context, Value args) {
   }
   if (!zxv_is_string(text)) {
     /* A stream's read method supplies the same character input as StringIO. */
-    text = zxv_method0(text, "read");
+    text = zx_method(text, "read");
     if (!zxv_is_string(text)) {
       py_throw("TypeError", "read must return a string");
     }
@@ -107,7 +108,7 @@ static Value split(Value context, Value args) {
       if (ch == state) {
         if (!posix) {
           push(token, character(text, at));
-          push(result, zxv_method1(token, "join", zx("")));
+          push(result, py_join(zx(""), token));
           token = zxv_array();
           has_quote = 0;
           state = ' ';
@@ -135,7 +136,7 @@ static Value split(Value context, Value args) {
     }
     if (eof || whitespace(ch)) {
       if (zx_length(token) || (posix && has_quote)) {
-        push(result, zxv_method1(token, "join", zx("")));
+        push(result, py_join(zx(""), token));
       }
       token = zxv_array();
       has_quote = 0;
@@ -151,7 +152,7 @@ static Value split(Value context, Value args) {
       }
       if (posix && state == 'a') {
         if (zx_length(token) || has_quote) {
-          push(result, zxv_method1(token, "join", zx("")));
+          push(result, py_join(zx(""), token));
         }
         token = zxv_array();
         has_quote = 0;
