@@ -17,6 +17,7 @@
     }
   },
   "assets": [
-    "LICENSE"
+    "LICENSE",
+    "words.h"
   ]
 }

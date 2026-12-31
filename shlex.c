@@ -2,6 +2,7 @@
 #include "../python/py_text.h"
 #include "../python/py_members.h"
 #include <zx.h>
+#include "words.h"
 
 extern Value shlex;
 extern Value quote(const char *s);
@@ -30,10 +31,7 @@ static Value quote_value(Value text) {
   int safe = 1;
   for (int i = 0; i < zx_length(text); i++) {
     unsigned ch = (unsigned)zx_char_code(text, i);
-    if (!((ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z') ||
-          (ch >= '0' && ch <= '9') || ch == '_' || ch == '@' || ch == '%' ||
-          ch == '+' || ch == '=' || ch == ':' || ch == ',' || ch == '.' || ch == '/' ||
-          ch == '-')) {
+    if (!(zx_shlex_plain(ch) || ch == '%' || ch == '=' || ch == ',')) {
       safe = 0;
       break;
     }
