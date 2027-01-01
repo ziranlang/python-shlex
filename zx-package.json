@@ -5,9 +5,9 @@
   "description": "Python interfaces for shlex.",
   "dependencies": {
     "ziran/python": "8f657dcaf10e5a9c91027f6801aa589569a1e166",
-    "ziran/python-codecs": "b2e5a4dec159293ef5b0a4d4d93ced3e20f87d35",
-    "ziran/python-collections": "61a7975b5bee66aed2781467843f9fced2256438",
-    "ziran/python-io": "e6d2bff5220318f34b2f810e7f5647dc398d9f4f",
+    "ziran/python-codecs": "8874c929759256a84a99417aa74c0050dd9b3bf7",
+    "ziran/python-collections": "83a0f32f9681dc07cb6b9bec192baf651accb62d",
+    "ziran/python-io": "365d48c0590c75632ea340189de55658ebaae303",
     "ziran/python-pathlib": "0a3e98292bbabdf73ea8a83a6f632a5456229c4a"
   },
   "entries": {
