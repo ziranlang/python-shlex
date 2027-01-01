@@ -4,11 +4,11 @@
   "license": "BSD-3-Clause",
   "description": "Python interfaces for shlex.",
   "dependencies": {
-    "ziran/python": "dae002bf6326ad2d568c00c6dc8e9f2c14927f54",
-    "ziran/python-codecs": "e19ff8d617c504621dc60ba9c2edb520602e0025",
-    "ziran/python-collections": "ac86deb003b9b196438f1767fff362df992b8879",
-    "ziran/python-io": "fcf2e3b1647152fbc490c8b0f7e94f75090317eb",
-    "ziran/python-pathlib": "ce51cd664ac3782363187bc616d3cc0c0b80117b"
+    "ziran/python": "8f657dcaf10e5a9c91027f6801aa589569a1e166",
+    "ziran/python-codecs": "b2e5a4dec159293ef5b0a4d4d93ced3e20f87d35",
+    "ziran/python-collections": "61a7975b5bee66aed2781467843f9fced2256438",
+    "ziran/python-io": "e6d2bff5220318f34b2f810e7f5647dc398d9f4f",
+    "ziran/python-pathlib": "0a3e98292bbabdf73ea8a83a6f632a5456229c4a"
   },
   "entries": {
     "shlex": {
